@@ -20,14 +20,14 @@
 
         /* Header Styles */
         header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: white;
+            color: #333;
             padding: 1rem 0;
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
         }
 
         nav {
@@ -44,8 +44,17 @@
             font-weight: bold;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.8rem;
+            color: #333;
         }
+
+        .logo img {
+            height: 150px;
+            width: auto;
+               margin-left: -185px;
+        }
+
+        
 
         .nav-links {
             display: flex;
@@ -54,14 +63,28 @@
         }
 
         .nav-links a {
-            color: white;
+            color: #1a4d5c;
             text-decoration: none;
-            font-weight: 500;
-            transition: opacity 0.3s;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 8px 20px;
+            border-radius: 25px;
+            position: relative;
         }
 
+        .nav-links a.active {
+    background: #1a4d5c;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(26, 77, 92, 0.3);
+}
+
+
         .nav-links a:hover {
-            opacity: 0.8;
+            background: #1a4d5c;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 77, 92, 0.3);
         }
 
         .menu-toggle {
@@ -73,69 +96,112 @@
         .menu-toggle span {
             width: 25px;
             height: 3px;
-            background: white;
+            background: #667eea;
             margin: 3px 0;
             transition: 0.3s;
         }
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&h=1080&fit=crop') center/cover no-repeat;
             color: white;
-            padding: 150px 2rem 100px;
-            text-align: center;
+            padding: 200px 2rem 150px;
             margin-top: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 600px;
+            position: relative;
         }
 
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s;
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            animation: fadeInLeft 1s;
+            z-index: 1;
         }
 
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
-            animation: fadeInUp 1.2s;
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content h1 span {
+            color: #e6b731;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
         }
 
         .cta-button {
-            background: #ff6b6b;
+            background: #1a4d5c;
             color: white;
             padding: 15px 40px;
             border: none;
             border-radius: 50px;
             font-size: 1.1rem;
             cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-            animation: fadeInUp 1.4s;
+            transition: all 0.3s ease;
             text-decoration: none;
             display: inline-block;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
         }
 
         .cta-button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            background: #e6b731;
         }
 
-        /* Formations Section */
+        /* Formations Section - Carousel */
         .formations {
-            max-width: 1200px;
-            margin: 80px auto;
-            padding: 0 2rem;
+            max-width: 100%;
+            margin: 80px 0;
+            padding: 0;
+            overflow: hidden;
         }
 
         .section-title {
             text-align: center;
             font-size: 2.5rem;
             margin-bottom: 3rem;
-            color: #667eea;
+            color: #1a4d5c;
+            padding: 0 2rem;
         }
 
-        .formations-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .carousel-track {
+            display: flex;
             gap: 2rem;
+            animation: scroll 30s linear infinite;
+            width: fit-content;
+        }
+
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
         }
 
         .formation-card {
@@ -145,6 +211,12 @@
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
             transition: transform 0.3s, box-shadow 0.3s;
             cursor: pointer;
+            min-width: 350px;
+            max-width: 350px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 320px;
         }
 
         .formation-card:hover {
@@ -155,7 +227,7 @@
         .formation-icon {
             font-size: 3rem;
             margin-bottom: 1rem;
-            color: #667eea;
+            color: #e6b731;
         }
 
         .formation-card h3 {
@@ -167,22 +239,28 @@
         .formation-card p {
             color: #666;
             margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .formation-card-footer {
+            margin-top: auto;
         }
 
         .formation-button {
-            background: #667eea;
+            background: #1a4d5c;
             color: white;
             padding: 10px 25px;
             border: none;
             border-radius: 25px;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s ease;
             text-decoration: none;
             display: inline-block;
         }
 
         .formation-button:hover {
-            background: #764ba2;
+            background: #e6b731;
+            transform: scale(1.05);
         }
 
         /* About Section */
@@ -203,7 +281,7 @@
         .about-text h2 {
             font-size: 2.5rem;
             margin-bottom: 1.5rem;
-            color: #667eea;
+            color: #1a4d5c;
         }
 
         .about-text p {
@@ -257,6 +335,17 @@
             left: 20px;
         }
 
+        .testimonial-rating {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-rating i {
+            color: #ffc107;
+        }
+
         .testimonial-text {
             font-style: italic;
             color: #666;
@@ -282,12 +371,12 @@
         }
 
         .author-info h4 {
-            color: #333;
+            color: #1a4d5c;
             margin-bottom: 0.2rem;
         }
 
         .author-info p {
-            color: #999;
+            color: #e6b731;
             font-size: 0.9rem;
         }
 
@@ -309,7 +398,7 @@
 
         .footer-section h3 {
             margin-bottom: 1.5rem;
-            color: #667eea;
+            color: #e6b731;
         }
 
         .footer-section p, .footer-section a {
@@ -323,6 +412,29 @@
         .footer-section a:hover {
             color: white;
         }
+
+        .footer-section a i.fa-map-marker-alt {
+            transition: transform 0.3s, color 0.3s;
+            color: #e6b731; /* couleur initiale */
+        }
+
+        .footer-section a:hover i.fa-map-marker-alt {
+             transform: scale(1.3) rotate(-10deg); /* agrandit et tourne légèrement */
+             color: #ffffff; /* couleur au survol */
+        }
+          
+
+        /* Icône de téléphone */
+       .footer-section i.fa-phone {
+             transition: transform 0.3s, color 0.3s;
+             color: #e6b731; /* couleur initiale */
+        }
+
+       .footer-section i.fa-phone:hover {
+            transform: scale(1.3) rotate(-10deg); /* agrandit et tourne légèrement */
+           color: #ffffff; /* couleur au survol */
+        }
+
 
         .social-links {
             display: flex;
@@ -343,7 +455,7 @@
 
         .social-links a:hover {
             transform: translateY(-5px);
-            background: #764ba2;
+            background: #e6b731;
         }
 
         .footer-bottom {
@@ -354,6 +466,17 @@
         }
 
         /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -376,22 +499,23 @@
                 left: -100%;
                 top: 70px;
                 flex-direction: column;
-                background: #667eea;
+                background: white;
                 width: 100%;
                 text-align: center;
                 transition: 0.3s;
                 padding: 2rem 0;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
             }
 
             .nav-links.active {
                 left: 0;
             }
 
-            .hero h1 {
+            .hero-content h1 {
                 font-size: 2rem;
             }
 
-            .hero p {
+            .hero-content p {
                 font-size: 1.1rem;
             }
 
@@ -399,9 +523,13 @@
                 grid-template-columns: 1fr;
             }
 
-            .formations-grid,
             .testimonials-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .formation-card {
+                min-width: 280px;
+                max-width: 280px;
             }
         }
     </style>
@@ -411,15 +539,15 @@
     <header>
         <nav>
             <div class="logo">
-                <i class="fas fa-graduation-cap"></i>
-                École de Formation
+                <img src="images/Logo.png" alt="Logo École">
             </div>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Accueil</a></li>
                 <li><a href="#formations">Formations</a></li>
                 <li><a href="#about">À Propos</a></li>
                 <li><a href="#testimonials">Témoignages</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="active">Contact</a></li>
+
             </ul>
             <div class="menu-toggle" id="menuToggle">
                 <span></span>
@@ -431,58 +559,128 @@
 
     <!-- Hero Section -->
     <section class="hero" id="home">
-        <h1>Développez Vos Compétences</h1>
-        <p>Excellence en formation professionnelle depuis plus de 10 ans</p>
-        <a href="#formations" class="cta-button">Découvrir nos formations</a>
+        <div class="hero-content">
+            <h1>Développez Vos <span>Compétences</span></h1>
+            <p>Excellence en formation professionnelle depuis plus de 10 ans</p>
+            <a href="#formations" class="cta-button">Découvrir nos formations</a>
+        </div>
     </section>
 
-    <!-- Formations Section -->
+    <!-- Formations Section with Carousel -->
     <section class="formations" id="formations">
         <h2 class="section-title">Nos Formations</h2>
-        <div class="formations-grid">
-            <div class="formation-card">
-                <div class="formation-icon">
-                    <i class="fas fa-users-cog"></i>
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <div class="formation-card">
+                    <div class="formation-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>Management et Leadership</h3>
+                    <p>Développez vos compétences managériales et devenez un leader inspirant.</p>
+                    <div class="formation-card-footer">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
+                    </div>
                 </div>
-                <h3>Management et Leadership</h3>
-                <p>Développez vos compétences managériales et devenez un leader inspirant.</p>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
-            </div>
 
-            <div class="formation-card">
-                <div class="formation-icon">
-                    <i class="fas fa-comments"></i>
+                <div class="formation-card">
+                    <div class="formation-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Communication et Développement Personnel</h3>
+                    <p>Maîtrisez l'art de la communication et boostez votre développement.</p>
+                    <div class="formation-card-footer">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
+                    </div>
                 </div>
-                <h3>Communication et Développement Personnel</h3>
-                <p>Maîtrisez l'art de la communication et boostez votre développement.</p>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
-            </div>
 
-            <div class="formation-card">
-                <div class="formation-icon">
-                    <i class="fas fa-tasks"></i>
+                <div class="formation-card">
+                    <div class="formation-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>Gestion de Projet</h3>
+                    <p>Apprenez les méthodes et outils pour gérer vos projets efficacement.</p>
+                    <div class="formation-card-footer">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
+                    </div>
                 </div>
-                <h3>Gestion de Projet</h3>
-                <p>Apprenez les méthodes et outils pour gérer vos projets efficacement.</p>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
-            </div>
 
-            <div class="formation-card">
-                <div class="formation-icon">
-                    <i class="fas fa-chart-line"></i>
+                <div class="formation-card">
+                    <div class="formation-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Marketing et Digitalisation</h3>
+                    <p>Maîtrisez les stratégies marketing digitales modernes.</p>
+                    <div class="formation-card-footer">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
+                    </div>
                 </div>
-                <h3>Marketing et Digitalisation</h3>
-                <p>Maîtrisez les stratégies marketing digitales modernes.</p>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
-            </div>
 
-            <div class="formation-card">
-                <div class="formation-icon">
-                    <i class="fas fa-user-tie"></i>
+                <div class="formation-card">
+                    <div class="formation-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Ressources Humaines et Coaching</h3>
+                    <p>Devenez un expert en gestion des talents et coaching professionnel.</p>
+                    <div class="formation-card-footer">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
+                    </div>
                 </div>
-                <h3>Ressources Humaines et Coaching</h3>
-                <p>Devenez un expert en gestion des talents et coaching professionnel.</p>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
+
+                <!-- Duplicate set for seamless loop -->
+                <div class="formation-card">
+                    <div class="formation-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>Management et Leadership</h3>
+                    <p>Développez vos compétences managériales et devenez un leader inspirant.</p>
+                    <div class="formation-card-footer">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
+                    </div>
+                </div>
+
+                <div class="formation-card">
+                    <div class="formation-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Communication et Développement Personnel</h3>
+                    <p>Maîtrisez l'art de la communication et boostez votre développement.</p>
+                    <div class="formation-card-footer">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
+                    </div>
+                </div>
+
+                <div class="formation-card">
+                    <div class="formation-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>Gestion de Projet</h3>
+                    <p>Apprenez les méthodes et outils pour gérer vos projets efficacement.</p>
+                    <div class="formation-card-footer">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
+                    </div>
+                </div>
+
+                <div class="formation-card">
+                    <div class="formation-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Marketing et Digitalisation</h3>
+                    <p>Maîtrisez les stratégies marketing digitales modernes.</p>
+                    <div class="formation-card-footer">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
+                    </div>
+                </div>
+
+                <div class="formation-card">
+                    <div class="formation-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Ressources Humaines et Coaching</h3>
+                    <p>Devenez un expert en gestion des talents et coaching professionnel.</p>
+                    <div class="formation-card-footer">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -508,6 +706,13 @@
         <h2 class="section-title">Témoignages</h2>
         <div class="testimonials-grid">
             <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
                 <p class="testimonial-text">
                     "Une expérience enrichissante ! Les formateurs sont compétents et à l'écoute. J'ai pu développer mes compétences en management."
                 </p>
@@ -521,6 +726,13 @@
             </div>
 
             <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
                 <p class="testimonial-text">
                     "Formation très professionnelle ! J'ai acquis des outils concrets pour ma gestion de projet. Je recommande vivement."
                 </p>
@@ -534,6 +746,13 @@
             </div>
 
             <div class="testimonial-card">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
                 <p class="testimonial-text">
                     "Excellente formation en marketing digital ! Contenu de qualité et formateurs passionnés. Merci pour tout !"
                 </p>
@@ -558,12 +777,14 @@
 
             <div class="footer-section">
                 <h3>Contact</h3>
-                <p><i class="fas fa-map-marker-alt"></i> Rue Amari Rabah, coopérative immobilière ELHESNAOUI 2, lotissement Hammoutene, Tizi Ouzou</p>
-                <p><i class="fas fa-phone"></i> 0672 65 30 56</p>
-                <p><i class="fas fa-phone"></i> 0795 67 74 75</p>
-                <a href="https://maps.app.goo.gl/Cpuk4s8NgH3TkAeo6" target="_blank">
-                    <i class="fas fa-location-arrow"></i> Voir sur la carte
-                </a>
+                <p style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                    <a href="https://maps.app.goo.gl/Cpuk4s8NgH3TkAeo6" target="_blank" style="color: inherit; text-decoration: none; display: inline-flex;">
+                        <i class="fas fa-map-marker-alt" style="margin-top: 0.3rem;"></i>
+                    </a>
+                    <span>Rue Amari Rabah, coopérative immobilière ELHESNAOUI 2, lotissement Hammoutene, Tizi Ouzou</span>
+                </p>
+                <p><i class="fas fa-phone"></i> 0672 65 30 56 - 0795 67 74 75</p>
+                
             </div>
 
             <div class="footer-section">
@@ -577,7 +798,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 École de Formation. Tous droits réservés.</p>
+            <p>&copy; 2025 G M S. Tous droits réservés.</p>
         </div>
     </footer>
 
@@ -615,13 +836,13 @@
         window.addEventListener('scroll', () => {
             const header = document.querySelector('header');
             if (window.scrollY > 100) {
-                header.style.background = 'rgba(102, 126, 234, 0.95)';
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.15)';
             } else {
-                header.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                header.style.boxShadow = '0 2px 15px rgba(0,0,0,0.1)';
             }
         });
 
-        // Animate cards on scroll
+        // Animate testimonial cards on scroll
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -100px 0px'
@@ -635,7 +856,7 @@
             });
         }, observerOptions);
 
-        document.querySelectorAll('.formation-card, .testimonial-card').forEach(card => {
+        document.querySelectorAll('.testimonial-card').forEach(card => {
             observer.observe(card);
         });
     </script>
