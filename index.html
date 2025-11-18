@@ -51,10 +51,8 @@
         .logo img {
             height: 150px;
             width: auto;
-               margin-left: -185px;
+            margin-left: -185px;
         }
-
-        
 
         .nav-links {
             display: flex;
@@ -73,12 +71,11 @@
         }
 
         .nav-links a.active {
-    background: #1a4d5c;
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(26, 77, 92, 0.3);
-}
-
+            background: #1a4d5c;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 77, 92, 0.3);
+        }
 
         .nav-links a:hover {
             background: #1a4d5c;
@@ -96,7 +93,7 @@
         .menu-toggle span {
             width: 25px;
             height: 3px;
-            background: #667eea;
+            background: #1a4d5c;
             margin: 3px 0;
             transition: 0.3s;
         }
@@ -167,6 +164,7 @@
             margin: 80px 0;
             padding: 0;
             overflow: hidden;
+            position: relative;
         }
 
         .section-title {
@@ -187,21 +185,8 @@
         .carousel-track {
             display: flex;
             gap: 2rem;
-            animation: scroll 30s linear infinite;
+            transition: transform 0.5s ease;
             width: fit-content;
-        }
-
-        .carousel-track:hover {
-            animation-play-state: paused;
-        }
-
-        @keyframes scroll {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-50%);
-            }
         }
 
         .formation-card {
@@ -261,6 +246,42 @@
         .formation-button:hover {
             background: #e6b731;
             transform: scale(1.05);
+        }
+
+        /* Carousel Navigation */
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(26, 77, 92, 0.8);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-nav:hover {
+            background: #1a4d5c;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-nav.prev {
+            left: 20px;
+        }
+
+        .carousel-nav.next {
+            right: 20px;
+        }
+
+        .carousel-nav i {
+            font-size: 1.5rem;
         }
 
         /* About Section */
@@ -415,26 +436,23 @@
 
         .footer-section a i.fa-map-marker-alt {
             transition: transform 0.3s, color 0.3s;
-            color: #e6b731; /* couleur initiale */
+            color: #e6b731;
         }
 
         .footer-section a:hover i.fa-map-marker-alt {
-             transform: scale(1.3) rotate(-10deg); /* agrandit et tourne légèrement */
-             color: #ffffff; /* couleur au survol */
+             transform: scale(1.3) rotate(-10deg);
+             color: #ffffff;
         }
-          
 
-        /* Icône de téléphone */
-       .footer-section i.fa-phone {
+        .footer-section i.fa-phone {
              transition: transform 0.3s, color 0.3s;
-             color: #e6b731; /* couleur initiale */
+             color: #e6b731;
         }
 
-       .footer-section i.fa-phone:hover {
-            transform: scale(1.3) rotate(-10deg); /* agrandit et tourne légèrement */
-           color: #ffffff; /* couleur au survol */
+        .footer-section i.fa-phone:hover {
+            transform: scale(1.3) rotate(-10deg);
+           color: #ffffff;
         }
-
 
         .social-links {
             display: flex;
@@ -490,6 +508,11 @@
 
         /* Responsive */
         @media (max-width: 768px) {
+            .logo img {
+                height: 80px;
+                margin-left: 0;
+            }
+
             .menu-toggle {
                 display: flex;
             }
@@ -531,6 +554,39 @@
                 min-width: 280px;
                 max-width: 280px;
             }
+
+            .carousel-nav {
+                width: 40px;
+                height: 40px;
+            }
+
+            .carousel-nav.prev {
+                left: 10px;
+            }
+
+            .carousel-nav.next {
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo img {
+                height: 60px;
+            }
+
+            .formation-card {
+                min-width: 250px;
+                max-width: 250px;
+            }
+
+            .carousel-nav {
+                width: 35px;
+                height: 35px;
+            }
+
+            .carousel-nav i {
+                font-size: 1.2rem;
+            }
         }
     </style>
 </head>
@@ -547,7 +603,6 @@
                 <li><a href="#about">À Propos</a></li>
                 <li><a href="#testimonials">Témoignages</a></li>
                 <li><a href="#contact" class="active">Contact</a></li>
-
             </ul>
             <div class="menu-toggle" id="menuToggle">
                 <span></span>
@@ -570,63 +625,13 @@
     <section class="formations" id="formations">
         <h2 class="section-title">Nos Formations</h2>
         <div class="carousel-container">
-            <div class="carousel-track">
-                <div class="formation-card">
-                    <div class="formation-icon">
-                        <i class="fas fa-users-cog"></i>
-                    </div>
-                    <h3>Management et Leadership</h3>
-                    <p>Développez vos compétences managériales et devenez un leader inspirant.</p>
-                    <div class="formation-card-footer">
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
-                    </div>
-                </div>
-
-                <div class="formation-card">
-                    <div class="formation-icon">
-                        <i class="fas fa-comments"></i>
-                    </div>
-                    <h3>Communication et Développement Personnel</h3>
-                    <p>Maîtrisez l'art de la communication et boostez votre développement.</p>
-                    <div class="formation-card-footer">
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
-                    </div>
-                </div>
-
-                <div class="formation-card">
-                    <div class="formation-icon">
-                        <i class="fas fa-tasks"></i>
-                    </div>
-                    <h3>Gestion de Projet</h3>
-                    <p>Apprenez les méthodes et outils pour gérer vos projets efficacement.</p>
-                    <div class="formation-card-footer">
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
-                    </div>
-                </div>
-
-                <div class="formation-card">
-                    <div class="formation-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>Marketing et Digitalisation</h3>
-                    <p>Maîtrisez les stratégies marketing digitales modernes.</p>
-                    <div class="formation-card-footer">
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
-                    </div>
-                </div>
-
-                <div class="formation-card">
-                    <div class="formation-icon">
-                        <i class="fas fa-user-tie"></i>
-                    </div>
-                    <h3>Ressources Humaines et Coaching</h3>
-                    <p>Devenez un expert en gestion des talents et coaching professionnel.</p>
-                    <div class="formation-card-footer">
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcxlT9QxY_DqhF1y-xqSmOK-EWPa5LaTeg-A9fP9hBOrkVXw/viewform?usp=header" class="formation-button" target="_blank">S'inscrire</a>
-                    </div>
-                </div>
-
-                <!-- Duplicate set for seamless loop -->
+            <button class="carousel-nav prev" id="prevBtn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-nav next" id="nextBtn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="carousel-track" id="carouselTrack">
                 <div class="formation-card">
                     <div class="formation-icon">
                         <i class="fas fa-users-cog"></i>
@@ -859,6 +864,44 @@
         document.querySelectorAll('.testimonial-card').forEach(card => {
             observer.observe(card);
         });
+
+        // Carousel functionality
+        const carouselTrack = document.getElementById('carouselTrack');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const cards = document.querySelectorAll('.formation-card');
+        const cardWidth = cards[0].offsetWidth + 32; // Width + gap
+        
+        let currentPosition = 0;
+        const maxPosition = (cards.length - 1) * cardWidth;
+
+        // Update carousel position
+        function updateCarousel() {
+            carouselTrack.style.transform = `translateX(-${currentPosition}px)`;
+        }
+
+        // Next button click
+        nextBtn.addEventListener('click', () => {
+            if (currentPosition < maxPosition) {
+                currentPosition += cardWidth;
+            } else {
+                currentPosition = 0;
+            }
+            updateCarousel();
+        });
+
+        // Previous button click
+        prevBtn.addEventListener('click', () => {
+            if (currentPosition > 0) {
+                currentPosition -= cardWidth;
+            } else {
+                currentPosition = maxPosition;
+            }
+            updateCarousel();
+        });
+
+        // Initialize carousel
+        updateCarousel();
     </script>
 </body>
 </html>
